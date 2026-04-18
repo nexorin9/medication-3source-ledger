@@ -1,0 +1,64 @@
+# 出院带药三源一致性Ledger配置文件 - 别名映射测试版本
+# 测试不同字段名的HIS数据文件，验证字段映射能正确处理字段名差异
+
+# 三系统字段名映射（源字段名 -> 目标字段名）
+# 例如：源文件使用 patient_no，映射到目标的 patient_id
+his_field_mapping:
+  patient_id: "patient_no"
+  prescription_time: "rx_time"
+  drug_name: "medicine_name"
+  dosage: "dosage_amount"
+  frequency: "freq"
+  route: "administration_route"
+  doctor: "prescribing_doctor"
+  prescription_id: "rx_id"
+  department: "dept"
+  unit: "unit_of_measure"
+
+pharmacy_field_mapping:
+  patient_id: "patient_no"
+  dispensing_time: "dispense_time"
+  drug_name: "medicine_name"
+  quantity: "qty_dispensed"
+  pharmacist: "dispensing_pharmacist"
+  prescription_id_ref: "rx_ref"
+  department: "dept"
+  unit: "unit_of_measure"
+
+nursing_field_mapping:
+  patient_id: "patient_no"
+  administration_time: "admin_time"
+  drug_name: "medicine_name"
+  dosage: "administered_dose"
+  route: "administration_route"
+  nurse: "admin_nurse"
+  prescription_id_ref: "rx_ref"
+  department: "dept"
+
+# 时间窗口容差（分钟）
+time_window_minutes: 30
+
+# 药品通用名映射表路径
+drug_name_mapping_file: "data/drug_name_mapping.csv"
+
+# 输出格式配置
+output:
+  table_style: "grid"
+  bootstrap_version: 5
+  chart_theme: "light"
+
+# 断裂检测阈值
+detection:
+  quantity_tolerance: 2
+  quantity_tolerance_percent: 0.1
+  time_window_exceed_ratio: 1.5
+  frequency_mapping:
+    qd: 24
+    bid: 12
+    tid: 8
+    qid: 6
+    q8h: 8
+    q6h: 6
+    q12h: 12
+    qn: 24
+    prn: 24

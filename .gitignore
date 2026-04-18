@@ -1,0 +1,35 @@
+# Environment
+.env
+venv/
+.venv/
+
+# Data and logs
+data/
+logs/
+*.log
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node.js
+node_modules/
+
+# Build outputs
+dist/
+build/
+target/
+*.egg-info/
+
+# Score files (round metadata)
+score.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

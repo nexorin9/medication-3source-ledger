@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medication-3source-ledger"
+version = "1.0.0"
+description = "出院带药三源一致性Ledger - 关联处方、药房发药、护理执行三源数据，枚举断裂模式供医保办和医务科核查整改"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "XUNHUAN MED Team"}
+]
+keywords = ["healthcare", "medication", "ledger", "hospital", "medical", "china"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Healthcare Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Office/Business",
+]
+
+dependencies = [
+    "pandas>=2.0",
+    "click>=8.0",
+    "flask>=3.0",
+    "pyyaml>=6.0",
+    "openpyxl>=3.0",
+    "tabulate>=0.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "black>=23.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+medication-3source-ledger = "medication_3source_ledger.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/xunhuan-med/medication-3source-ledger"
+Documentation = "https://github.com/xunhuan-med/medication-3source-ledger#readme"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["medication_3source_ledger*"]
+
+[tool.setuptools.package-data]
+medication_3source_ledger = ["templates/*.html", "data/*.csv"]

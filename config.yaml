@@ -1,0 +1,66 @@
+# 出院带药三源一致性Ledger配置文件
+# 关联出院带药处方、药房发药记录、护理执行记录三个数据源
+
+# 三系统字段名映射
+his_field_mapping:
+  patient_id: "patient_id"
+  prescription_time: "prescription_time"
+  drug_name: "drug_name"
+  dosage: "dosage"
+  frequency: "frequency"
+  route: "route"
+  doctor: "doctor"
+  prescription_id: "prescription_id"
+  department: "department"
+
+pharmacy_field_mapping:
+  patient_id: "patient_id"
+  dispensing_time: "dispensing_time"
+  drug_name: "drug_name"
+  quantity: "quantity"
+  pharmacist: "pharmacist"
+  prescription_id_ref: "prescription_id_ref"
+
+nursing_field_mapping:
+  patient_id: "patient_id"
+  administration_time: "administration_time"
+  drug_name: "drug_name"
+  dosage: "dosage"
+  route: "route"
+  nurse: "nurse"
+  prescription_id_ref: "prescription_id_ref"
+
+# 时间窗口容差（分钟）
+time_window_minutes: 30
+
+# 药品通用名映射表路径
+drug_name_mapping_file: "data/drug_name_mapping.csv"
+
+# 输出格式配置
+output:
+  # CLI表格样式: plain, simple, grid, fancy_grid, pipe, orgtbl, rst, mediawiki, html, latex
+  table_style: "grid"
+  # HTML Bootstrap版本: 4, 5
+  bootstrap_version: 5
+  # 统计图表主题: light, dark
+  chart_theme: "light"
+
+# 断裂检测阈值
+detection:
+  # 数量不匹配阈值（片数）
+  quantity_tolerance: 2
+  # 数量不匹配阈值（百分比）
+  quantity_tolerance_percent: 0.1
+  # 时间窗口超限倍数（超过frequency的1.5倍触发）
+  time_window_exceed_ratio: 1.5
+  # 频率解析映射（英文频率 -> 小时数）
+  frequency_mapping:
+    qd: 24
+    bid: 12
+    tid: 8
+    qid: 6
+    q8h: 8
+    q6h: 6
+    q12h: 12
+    qn: 24
+    prn: 24
